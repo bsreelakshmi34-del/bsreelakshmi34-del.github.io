@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sreelakshmi B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a researcher's personal page, calm and confident
+   IDEA a genome browser view: aligned sequencing reads stacked under a coverage track
+   PICTURE live read pileup in the hero, variant columns lit in nucleotide colours
+   COLOUR deep sequencer green-black band, white page, A/C/G/T as the working accents
+   TYPE Sora display + Inter text, Plex Mono only inside the graphic
+   LAYOUT laptop: name across the top, pileup full width beneath; phone: name, pileup, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#14201d,#e6efec);--soft:light-dark(#4a5a56,#a6b6b1);--line:light-dark(#dfe7e4,#22312d);--card:light-dark(#f4f8f6,#121e1b);--band:#0e2b25;--bandInk:#eaf5f1;--A:#2fb37a;--C:#3b82e0;--G:#f0a92a;--T:#e5555a;--P:#9b6bdc;--K:#22a7b6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandInk);border-bottom:1px solid #1d4038}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav .mark{font-family:Sora,sans-serif;font-weight:700;text-decoration:none;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:#c9ddd7}
+nav ul a:hover,nav ul a:focus-visible{background:#18423a;color:#fff}
+.hero{background:var(--band);color:var(--bandInk);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(44px,7.5vw,88px);font-weight:700}
+.hero .role{font-family:Sora,sans-serif;font-size:clamp(20px,2.4vw,26px);color:#9fe0c4;margin:14px 0 0;font-weight:400}
+.hero .lede{margin:0;color:#c5d8d2;font-size:17px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:#9fe0c4;color:#0b231e}
+.btn.pri:hover{background:#bdf0d9}
+.btn.sec{background:transparent;color:var(--bandInk);border-color:#3c6a60}
+.btn.sec:hover{background:#18423a}
+.btn:focus-visible,nav a:focus-visible,.copy:focus-visible{outline:3px solid var(--G);outline-offset:2px}
+.fig{position:relative;height:clamp(260px,34vw,380px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 0 18px;font-size:13px;color:#a9c4bc;border-top:1px solid #1d4038}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;align-items:start}
+.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+.about p{margin:0 0 14px;font-size:17px;max-width:66ch}
+.about p:last-child{margin:0}
+.exp{padding-top:0}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.entry{border-left:4px solid var(--A);padding:4px 0 4px 20px}
+.entry+.entry{border-left-color:var(--C)}
+.entry .when{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.entry h3{font-size:clamp(20px,2.2vw,24px)}
+.entry .org{margin:6px 0 0;font-size:17px}
+.entry .note{margin:4px 0 0;color:var(--soft);font-size:15px}
+.skills{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.skills h3{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.research{background:var(--card);border-block:1px solid var(--line)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj .art{height:150px;position:relative}
+.proj .art svg{position:absolute;inset:0;width:100%;height:100%}
+.proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:22px}
+.proj p{margin:0;color:var(--soft)}
+.status{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--A) 16%,transparent);color:light-dark(#17704b,#8fe0bb)}
+.status.pending{background:color-mix(in srgb,var(--G) 18%,transparent);color:light-dark(#8a5a06,#f5c86f)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--soft)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin-top:32px;border-top:2px solid var(--ink)}
+.area{padding:22px 0 20px;border-bottom:1px solid var(--line)}
+.area b{display:block;font-family:Sora,sans-serif;font-size:18px;margin:10px 0 6px}
+.area p{margin:0;color:var(--soft);font-size:15px}
+.dot{display:block;width:28px;height:6px;border-radius:3px}
+.contact{background:var(--band);color:var(--bandInk)}
+.contact .sec-h p{margin:0 0 20px;color:#c5d8d2;font-size:17px;max-width:52ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.addr{font-family:Sora,sans-serif;font-size:clamp(20px,3vw,30px);font-weight:600;overflow-wrap:anywhere;color:#fff}
+.copy{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #3c6a60;background:transparent;color:var(--bandInk);font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:#18423a}
+footer{background:#0a201b;color:#8fb0a7;font-size:14px;padding:18px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top,.sec-h{grid-template-columns:minmax(0,1fr)}.projects,.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul a{padding:10px 8px;font-size:14px}.areas{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scan{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Sreelakshmi B</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Sreelakshmi B</h1>
+        <p class="role">Bioinformatics research associate trainee at Wellgenome Biotechnology</p>
+      </div>
+      <div>
+        <p class="lede">Computational biologist trained in computer-aided drug design, working where sequencing data meets human health: from the vaginal microbiome to the genetics of type 2 diabetes.</p>
+        <div class="btns">
+          <a class="btn pri" href="mailto:bsreelakshmi31@gmail.com">Email me</a>
+          <a class="btn sec" href="#research">See my research</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" aria-label="Illustration: sequencing reads aligned to a reference, with two variant positions highlighted"><svg id="pile" role="img"></svg></div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--A)"></i>A</span>
+      <span><i style="background:var(--C)"></i>C</span>
+      <span><i style="background:var(--G)"></i>G</span>
+      <span><i style="background:var(--T)"></i>T</span>
+      <span>Aligned reads with variant bases, as a genome browser draws them</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band about" id="about">
+  <div class="wrap sec-h">
+    <h2>About me</h2>
+    <div>
+      <p>I'm a bioinformatics research associate trainee at Wellgenome Biotechnology Pvt. Ltd. I hold an MSc in Computational Biology from the University of Kerala, Kariavattom Campus, where I specialised in computer-aided drug design.</p>
+      <p>My research so far spans two very different scales: whole microbial communities read through shotgun metagenomics, and human genetic data read for inherited risk of type 2 diabetes. Alongside this I'm drawn to structure-based drug discovery and computational vaccine design.</p>
+      <p>I enjoy the full arc of a project, from cleaning and profiling the data to interpreting what it means and writing it up for publication.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div class="sec-h"><h2>Experience and education</h2></div>
+    <div class="cv">
+      <div class="entry">
+        <span class="when">Current</span>
+        <h3>Bioinformatics Research Associate Trainee</h3>
+        <p class="org">Wellgenome Biotechnology Pvt. Ltd.</p>
+      </div>
+      <div class="entry">
+        <span class="when">Education</span>
+        <h3>MSc Computational Biology</h3>
+        <p class="org">University of Kerala, Kariavattom Campus</p>
+        <p class="note">Specialisation in computer-aided drug design</p>
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Skills</h3>
+      <div class="chips"><span>Molecular docking</span><span>Computer-aided drug design</span><span>Shotgun metagenomic analysis</span><span>Genetic risk analysis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band research" id="research">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Research</h2>
+      <p class="about" style="margin:0;font-size:17px;color:var(--soft);max-width:60ch">Two projects, one question underneath both: what can sequence data tell us about a person's health?</p>
+    </div>
+    <div class="projects">
+      <article class="proj">
+        <div class="art"><svg id="artMicro" aria-hidden="true"></svg></div>
+        <div class="body">
+          <span class="status">Thesis submitted</span>
+          <h3>Metagenomic profiling of the vaginal microbiome</h3>
+          <p>My thesis uses shotgun metagenomic sequencing to profile the vaginal microbiome, characterising which microbes are present and in what proportions.</p>
+          <div class="tags"><span>Shotgun metagenomics</span><span>Microbiome</span><span>Taxonomic profiling</span></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="art"><svg id="artGene" aria-hidden="true"></svg></div>
+        <div class="body">
+          <span class="status pending">Manuscript in preparation</span>
+          <h3>Genetic analysis of type 2 diabetes</h3>
+          <p>A genetic analysis of type 2 diabetes risk using genetic testing reports from 30 individuals, being prepared as an original research article for a peer-reviewed international journal.</p>
+          <div class="tags"><span>Human genetics</span><span>Type 2 diabetes</span><span>Genetic risk</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="interests">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Research interests</h2>
+    </div>
+    <div class="areas">
+      <div class="area"><span class="dot" style="background:var(--A)"></span><b>Metagenomics</b><p>Profiling microbial communities directly from sequencing data.</p></div>
+      <div class="area"><span class="dot" style="background:var(--C)"></span><b>Microbiome and health</b><p>How the microbes we carry relate to women's health and disease.</p></div>
+      <div class="area"><span class="dot" style="background:var(--G)"></span><b>Human genetics</b><p>Reading genetic variation for inherited risk of common diseases.</p></div>
+      <div class="area"><span class="dot" style="background:var(--T)"></span><b>Metabolic disease</b><p>The genetic side of type 2 diabetes.</p></div>
+      <div class="area"><span class="dot" style="background:var(--P)"></span><b>Computer-aided drug discovery</b><p>Using computational methods to find and refine candidate drug molecules against disease targets.</p></div>
+      <div class="area"><span class="dot" style="background:var(--K)"></span><b>Immunology and computational vaccine design</b><p>Predicting immune targets in silico to design vaccine candidates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap sec-h">
+    <h2>Get in touch</h2>
+    <div>
+      <p>Open to collaborations, research positions and conversations about bioinformatics. Email is the best way to reach me.</p>
+      <div class="mail">
+        <a class="addr" href="mailto:bsreelakshmi31@gmail.com">bsreelakshmi31@gmail.com</a>
+        <button class="copy" id="copyBtn" type="button">Copy address</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sreelakshmi B</span><span>Bioinformatics</span></div></footer>
+
+<script>
+{
+const NUC={A:'var(--A)',C:'var(--C)',G:'var(--G)',T:'var(--T)'};
+const KEYS='ACGT';
+let seed=31;
+const rnd=()=>{seed=seed*16807%2147483647;return (seed-1)/2147483646};
+
+const pile=document.getElementById('pile');
+const drawPile=()=>{
+  const W=pile.clientWidth,H=pile.clientHeight;if(!W||!H)return;
+  seed=31;
+  const cell=W<520?6:8,cols=Math.floor(W/cell);
+  const refH=W<520?0:22,covH=Math.round(H*.2),gap=8;
+  const rowH=W<520?7:9,rowGap=3;
+  const rows=Math.floor((H-covH-refH-gap*2)/(rowH+rowGap));
+  const vars=[{c:Math.round(cols*.31),b:'T',f:.55},{c:Math.round(cols*.68),b:'G',f:.9}];
+  const ends=new Array(rows).fill(-1e9),reads=[];
+  for(let s=-30;s<cols;s+=1){
+    for(let r=0;r<rows;r++){
+      if(ends[r]<s-1-Math.floor(rnd()*6)&&rnd()<.5){
+        const len=34+Math.floor(rnd()*46);
+        reads.push({r,s,len});ends[r]=s+len;break;
+      }
+    }
+  }
+  const cov=new Array(cols).fill(0);
+  reads.forEach(d=>{for(let i=Math.max(0,d.s);i<Math.min(cols,d.s+d.len);i++)cov[i]++});
+  const mx=Math.max(...cov,1);
+  let o='';
+  const y0=covH+gap;
+  let path=`M0 ${covH}`;
+  cov.forEach((v,i)=>{const y=covH-(v/mx)*(covH-6);path+=` L${i*cell} ${y.toFixed(1)} L${(i+1)*cell} ${y.toFixed(1)}`});
+  path+=` L${cols*cell} ${covH} Z`;
+  o+=`<path d="${path}" fill="#3f8f7b" opacity=".55"/>`;
+  vars.forEach(v=>{
+    const y=covH-(cov[v.c]/mx)*(covH-6);
+    o+=`<rect x="${v.c*cell}" y="${y.toFixed(1)}" width="${cell}" height="${(covH-y).toFixed(1)}" fill="${NUC[v.b]}"/>`;
+  });
+  reads.forEach(d=>{
+    const x=Math.max(0,d.s)*cell,x2=Math.min(cols,d.s+d.len)*cell,y=y0+d.r*(rowH+rowGap);
+    if(x2<=x)return;
+    o+=`<rect x="${x}" y="${y}" width="${x2-x-2}" height="${rowH}" rx="2" fill="#d6ece5" opacity=".2"/>`;
+    vars.forEach(v=>{if(v.c>=d.s&&v.c<d.s+d.len&&rnd()<v.f)o+=`<rect x="${v.c*cell}" y="${y}" width="${cell-1}" height="${rowH}" fill="${NUC[v.b]}"/>`});
+    if(rnd()<.25){const c=d.s+Math.floor(rnd()*d.len);if(c>=0&&c<cols)o+=`<rect x="${c*cell}" y="${y}" width="${cell-1}" height="${rowH}" fill="${NUC[KEYS[Math.floor(rnd()*4)]]}" opacity=".7"/>`}
+  });
+  if(refH){
+    const yr=H-refH+2;
+    for(let i=0;i<cols;i++){
+      const b=KEYS[Math.floor(rnd()*4)];
+      o+=`<text x="${i*cell+cell/2}" y="${yr+14}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="${NUC[b]}">${b}</text>`;
+    }
+  }
+  o+=`<rect class="scan" x="0" y="${y0}" width="${cell*2}" height="${H-y0-refH}" fill="#9fe0c4" opacity=".14"><animate attributeName="x" from="0" to="${W}" dur="9s" repeatCount="indefinite"/></rect>`;
+  pile.innerHTML=o;
+};
+const roPile=new ResizeObserver(drawPile);roPile.observe(pile);
+
+const micro=document.getElementById('artMicro');
+const drawMicro=()=>{
+  const W=micro.clientWidth,H=micro.clientHeight;if(!W)return;
+  seed=7;let o=`<rect width="${W}" height="${H}" fill="#0e2b25"/>`;
+  const cols=['var(--A)','var(--A)','var(--A)','var(--C)','var(--G)','var(--T)'];
+  const n=Math.round(W*H/900);
+  for(let i=0;i<n;i++){
+    const x=rnd()*W,y=rnd()*H,c=cols[Math.floor(rnd()*cols.length)],rod=rnd()<.6,a=Math.floor(rnd()*180);
+    o+=rod?`<rect x="${(x-9).toFixed(1)}" y="${(y-3.5).toFixed(1)}" width="18" height="7" rx="3.5" fill="${c}" opacity=".85" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`
+           :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+rnd()*3).toFixed(1)}" fill="${c}" opacity=".85"/>`;
+  }
+  micro.innerHTML=o;
+};
+const roMicro=new ResizeObserver(drawMicro);roMicro.observe(micro);
+
+const gene=document.getElementById('artGene');
+const drawGene=()=>{
+  const W=gene.clientWidth,H=gene.clientHeight;if(!W)return;
+  seed=11;let o=`<rect width="${W}" height="${H}" fill="#0e2b25"/>`;
+  const mid=H/2,amp=H*.3,step=14,per=W/2.2;
+  let a='',b='';
+  for(let x=0;x<=W;x+=4){const t=x/per*2*Math.PI;a+=`${x},${(mid+Math.sin(t)*amp).toFixed(1)} `;b+=`${x},${(mid-Math.sin(t)*amp).toFixed(1)} `}
+  for(let x=step/2;x<W;x+=step){
+    const t=x/per*2*Math.PI,y1=mid+Math.sin(t)*amp,y2=mid-Math.sin(t)*amp,k=Math.floor(rnd()*4);
+    const pair={A:'T',T:'A',C:'G',G:'C'}[KEYS[k]],ym=(y1+y2)/2;
+    o+=`<line x1="${x}" y1="${y1.toFixed(1)}" x2="${x}" y2="${ym.toFixed(1)}" stroke="${NUC[KEYS[k]]}" stroke-width="5"/>`;
+    o+=`<line x1="${x}" y1="${ym.toFixed(1)}" x2="${x}" y2="${y2.toFixed(1)}" stroke="${NUC[pair]}" stroke-width="5"/>`;
+  }
+  o+=`<polyline points="${a}" fill="none" stroke="#d6ece5" stroke-width="3"/><polyline points="${b}" fill="none" stroke="#d6ece5" stroke-width="3" opacity=".6"/>`;
+  gene.innerHTML=o;
+};
+const roGene=new ResizeObserver(drawGene);roGene.observe(gene);
+
+const btn=document.getElementById('copyBtn');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('bsreelakshmi31@gmail.com');btn.textContent='Copied';}
+  catch(e){btn.textContent='Select the address to copy';}
+  setTimeout(()=>{btn.textContent='Copy address'},2200);
+});
+}
+</script>
+</body>
+</html>
